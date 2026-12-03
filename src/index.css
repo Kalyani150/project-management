@@ -1,10 +1,36 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  @apply m-0 bg-white font-sans text-slate-800 antialiased;
+}
+
+/* Pointer (hand) cursor on everything clickable — Tailwind v4 no longer adds it to buttons */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  select,
+  summary,
+  label:has(input[type='checkbox']),
+  label:has(input[type='radio']),
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'] {
+    cursor: pointer;
+  }
+
+  /* Disabled controls show "not allowed" */
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
 }
