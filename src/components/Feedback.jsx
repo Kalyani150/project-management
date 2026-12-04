@@ -36,7 +36,7 @@ export function SkeletonGrid({ count = 6 }) {
 export function TableSkeleton({ rows = 6 }) {
   return (
     <div className="mt-8 animate-pulse">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 min-[300px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="h-[88px] rounded-xl bg-white shadow-sm" />
         ))}
@@ -123,14 +123,31 @@ export function StatusBadge({ status, className = '' }) {
   )
 }
 
-export function ConfirmDialog({ open, title, message, confirmText = 'Delete', onConfirm, onCancel, loading }) {
+const CONFIRM_TONES = {
+  danger: { iconBox: 'bg-rose-100 text-rose-600', button: 'bg-rose-600 hover:bg-rose-700' },
+  primary: { iconBox: 'bg-blue-100 text-blue-600', button: 'bg-blue-600 hover:bg-blue-700' },
+}
+
+export function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmText = 'Delete',
+  loadingText = 'Deleting...',
+  icon: IconCmp = TrashIcon,
+  tone = 'danger',
+  onConfirm,
+  onCancel,
+  loading,
+}) {
   if (!open) return null
+  const colors = CONFIRM_TONES[tone] || CONFIRM_TONES.danger
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onClick={onCancel}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onClick={onCancel}>
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex gap-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">
-            <TrashIcon className="h-5 w-5" />
+          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${colors.iconBox}`}>
+            <IconCmp className="h-5 w-5" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
@@ -148,9 +165,9 @@ export function ConfirmDialog({ open, title, message, confirmText = 'Delete', on
           <button
             onClick={onConfirm}
             disabled={loading}
-            className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700 disabled:opacity-50"
+            className={`rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-50 ${colors.button}`}
           >
-            {loading ? 'Deleting...' : confirmText}
+            {loading ? loadingText : confirmText}
           </button>
         </div>
       </div>

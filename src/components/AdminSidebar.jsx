@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { ConfirmDialog } from './Feedback.jsx'
 import { ArrowLeftIcon, FolderIcon, MenuIcon, XIcon } from './Icons.jsx'
 
 const LINKS = [
@@ -11,7 +12,19 @@ const linkClass = ({ isActive }) =>
 
 export default function AdminSidebar() {
   const [open, setOpen] = useState(false)
+  const [confirmLeave, setConfirmLeave] = useState(false)
+  const navigate = useNavigate()
   const close = () => setOpen(false)
+
+  const askToLeave = () => {
+    close()
+    setConfirmLeave(true)
+  }
+
+  const leaveToWebsite = () => {
+    setConfirmLeave(false)
+    navigate('/')
+  }
 
   return (
     <>
@@ -56,12 +69,27 @@ export default function AdminSidebar() {
         </nav>
 
         <div className="border-t border-slate-700 p-4">
-          <Link to="/" onClick={close} className="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-300 transition hover:bg-slate-800 hover:text-white">
+          <button
+            type="button"
+            onClick={askToLeave}
+            className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-gray-300 transition hover:bg-slate-800 hover:text-white"
+          >
             <ArrowLeftIcon className="h-5 w-5" />
             <span>Back to Website</span>
-          </Link>
+          </button>
         </div>
       </aside>
+
+      <ConfirmDialog
+        open={confirmLeave}
+        title="Go to website?"
+        message="You are about to leave the admin panel and open the public website."
+        confirmText="Go to Website"
+        icon={ArrowLeftIcon}
+        tone="primary"
+        onConfirm={leaveToWebsite}
+        onCancel={() => setConfirmLeave(false)}
+      />
     </>
   )
 }

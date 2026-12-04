@@ -97,15 +97,16 @@ export default function AdminProjects() {
       ) : (
         <>
           {/* Stats */}
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {/* 1 card below 300px, 2 from 300px, 3 from 640px, 4 from 1024px */}
+          <div className="mt-8 grid grid-cols-1 gap-4 min-[300px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             {stats.map(({ label, value, icon: IconCmp, tint }) => (
-              <div key={label} className="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm">
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-                  <IconCmp className="h-6 w-6" />
+              <div key={label} className="flex min-w-0 items-center gap-3 rounded-xl bg-white p-4 shadow-sm xl:gap-4 xl:p-5">
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl xl:h-12 xl:w-12 ${tint}`}>
+                  <IconCmp className="h-5 w-5 xl:h-6 xl:w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-2xl font-bold text-gray-900">{value}</p>
-                  <p className="text-sm text-gray-500">{label}</p>
+                  <p className="text-sm leading-tight text-gray-500">{label}</p>
                 </div>
               </div>
             ))}
@@ -148,14 +149,14 @@ export default function AdminProjects() {
           {/* Table */}
           <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-sm">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left text-sm">
+              <table className="w-full min-w-[760px] text-left text-sm lg:min-w-0">
                 <thead className="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                   <tr>
                     <th className="px-5 py-4">Project</th>
                     <th className="px-5 py-4">Client</th>
-                    <th className="px-5 py-4">Category</th>
+                    <th className="hidden px-5 py-4 xl:table-cell">Category</th>
                     <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Created</th>
+                    <th className="hidden px-5 py-4 xl:table-cell">Created</th>
                     <th className="px-5 py-4 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -184,9 +185,9 @@ export default function AdminProjects() {
                           </button>
                         </td>
                         <td className="px-5 py-4 text-gray-700">{p.clientName}</td>
-                        <td className="px-5 py-4 text-gray-700">{p.projectType}</td>
+                        <td className="hidden px-5 py-4 text-gray-700 xl:table-cell">{p.projectType}</td>
                         <td className="px-5 py-4">{p.status ? <StatusBadge status={p.status} /> : <span className="text-gray-400">—</span>}</td>
-                        <td className="px-5 py-4 whitespace-nowrap text-gray-500">{formatDate(p.createdAt)}</td>
+                        <td className="hidden px-5 py-4 whitespace-nowrap text-gray-500 xl:table-cell">{formatDate(p.createdAt)}</td>
                         <td className="px-5 py-4">
                           <div className="flex justify-end gap-1">
                             <button onClick={() => setViewing(p)} title="View details" aria-label="View details" className="rounded-lg p-2 text-gray-500 hover:bg-blue-50 hover:text-blue-600">
