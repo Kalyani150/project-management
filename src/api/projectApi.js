@@ -1,4 +1,6 @@
-const BASE_URL = 'https://backend-nhs9.onrender.com/api/projects'
+// Same-origin path: proxied to the backend by Vercel (vercel.json) and by Vite in dev (vite.config.js),
+// so the browser never makes a cross-origin request. Override with VITE_API_URL if needed.
+const BASE_URL = import.meta.env.VITE_API_URL || '/api/projects'
 
 // Shared request helper: parses JSON and turns API / network failures into readable errors.
 async function request(url, options = {}) {

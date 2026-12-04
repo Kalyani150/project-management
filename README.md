@@ -35,6 +35,8 @@ The admin panel is not linked from the website. Open it by typing `/admin` after
 
 Base URL: `https://backend-nhs9.onrender.com/api/projects`
 
+The app calls `/api/projects` on its own origin. Vercel (`vercel.json`) and the Vite dev server (`vite.config.js`) proxy `/api/*` to the backend, because the backend only allows cross-origin requests from `http://localhost:5173`.
+
 | Action         | Method | Endpoint        |
 | -------------- | ------ | --------------- |
 | Get all        | GET    | `/getprojects`  |

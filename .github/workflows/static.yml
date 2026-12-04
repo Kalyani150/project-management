@@ -35,6 +35,8 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # GitHub Pages cannot proxy, so call the backend directly (it must allow this origin via CORS).
+          VITE_API_URL: https://backend-nhs9.onrender.com/api/projects
       - name: SPA fallback for client-side routes
         run: cp dist/index.html dist/404.html
       - name: Setup Pages
