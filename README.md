@@ -1,7 +1,8 @@
 # Project Management Module
 
 A React.js application for managing projects. It covers the full CRUD set (create, read, update, delete) against a REST API and is styled with Tailwind CSS.
-n**Live demo:** https://project-management-ejif-gamma.vercel.app (admin panel: https://project-management-ejif-gamma.vercel.app/admin)
+
+**Live demo:** https://project-management-ejif-gamma.vercel.app (admin panel: https://project-management-ejif-gamma.vercel.app/admin)
 
 ## Features
 
