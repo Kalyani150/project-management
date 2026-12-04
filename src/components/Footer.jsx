@@ -45,9 +45,14 @@ export default function Footer() {
               <a href="tel:+919876543210" className="flex items-center gap-3 transition hover:text-white">
                 <PhoneIcon className="h-[18px] w-[18px] shrink-0" /> +91 98765 43210
               </a>
-              <p className="flex items-center gap-3">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Hyderabad%2C+Telangana"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 transition hover:text-white"
+              >
                 <MapPinIcon className="h-[18px] w-[18px] shrink-0" /> Hyderabad, Telangana
-              </p>
+              </a>
             </div>
           </div>
         </div>
